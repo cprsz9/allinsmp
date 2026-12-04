@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL IN SMP — Najlepszy Polski Serwer LifeSteal 1.21</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            950: '#060608',
+                            900: '#09090b',
+                            850: '#0f0f13',
+                            800: '#18181b',
+                            700: '#27272a',
+                            600: '#3f3f46'
+                        },
+                        lifesteal: {
+                            red: '#ef4444',
+                            darkRed: '#b91c1c',
+                            blood: '#991b1b',
+                            glow: 'rgba(239, 68, 68, 0.35)',
+                            crimson: '#e11d48'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-red': '0 0 25px -5px rgba(239, 68, 68, 0.4)',
+                        'glow-red-lg': '0 0 40px -10px rgba(239, 68, 68, 0.6)',
+                        'card': '0 10px 30px -10px rgba(0, 0, 0, 0.7)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom styling / scrollbar -->
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .glass-panel-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel-hover:hover {
+            background: rgba(39, 39, 42, 0.85);
+            border-color: rgba(239, 68, 68, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px -10px rgba(239, 68, 68, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-zinc-100 font-sans antialiased selection:bg-lifesteal-red selection:text-white min-h-screen bg-grid-pattern">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel bg-dark-850/95 border-l-4 border-l-lifesteal-red px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3">
+            <i data-lucide="check-circle" class="w-5 h-5 text-lifesteal-red"></i>
+            <div>
+                <p id="toast-title" class="font-bold text-sm text-white">Sukces!</p>
+                <p id="toast-message" class="text-xs text-zinc-400">Skopiowano adres IP serwera do schowka.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-panel border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo & Edition -->
+            <a href="#start" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-lifesteal-red to-lifesteal-darkRed flex items-center justify-center shadow-glow-red group-hover:scale-105 transition-transform">
+                    <i data-lucide="heart" class="w-6 h-6 text-white fill-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="nav-server-name" class="font-black text-xl tracking-wider bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">ALL IN SMP</span>
+                        <span id="nav-edition" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-lifesteal-red/20 text-lifesteal-red border border-lifesteal-red/30">Edycja I</span>
+                    </div>
+                    <p class="text-xs text-zinc-400 font-medium tracking-tight">LifeSteal SMP 1.21</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden xl:flex items-center gap-1.5 font-medium text-sm text-zinc-300">
+                <a href="#start" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Start</a>
+                <a href="#mechanics" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Mechaniki</a>
+                <a href="#shop" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors flex items-center gap-1.5 text-lifesteal-red">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Sklep
+                </a>
+                <a href="#rankings" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Ranking</a>
+                <a href="#how-to-play" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Jak zagrać?</a>
+                <a href="#rules" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Zasady</a>
+                <a href="#staff" class="px-3 py-2 rounded-lg hover:text-white hover:bg-zinc-800/60 transition-colors">Ekipa</a>
+            </nav>
+
+            <!-- Right side: Online Counter & Discord & Mobile Toggle -->
+            <div class="flex items-center gap-3">
+                <!-- Online Players Badge -->
+                <div class="hidden sm:flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-dark-800/90 border border-zinc-700/60 text-xs font-semibold">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-zinc-300"><strong id="online-count" class="text-white">48</strong> / <span id="max-online-count">100</span> Online</span>
+                </div>
+
+                <!-- Discord Button -->
+                <a id="nav-discord-btn" href="https://discord.gg/twoj-link" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-semibold text-xs transition-all shadow-lg shadow-[#5865F2]/25 hover:scale-105">
+                    <i data-lucide="message-square" class="w-4 h-4"></i>
+                    <span>Discord</span>
+                </a>
+
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" aria-label="Menu" class="xl:hidden p-2.5 rounded-xl bg-dark-800 border border-zinc-700 text-zinc-300 hover:text-white focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-zinc-800 bg-dark-950/95 backdrop-blur-xl px-6 py-5 space-y-3">
+            <div class="flex items-center justify-between pb-3 border-b border-zinc-800">
+                <div class="flex items-center gap-2 text-xs font-semibold text-zinc-300">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span>Graczy online: <strong id="mobile-online-count" class="text-white">48</strong>/<span id="mobile-max-online">100</span></span>
+                </div>
+            </div>
+            <nav class="flex flex-col space-y-2 text-sm font-medium">
+                <a href="#start" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Start</a>
+                <a href="#mechanics" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Mechaniki</a>
+                <a href="#shop" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-lifesteal-red font-semibold flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i> Sklep Serwerowy
+                </a>
+                <a href="#rankings" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Ranking</a>
+                <a href="#how-to-play" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Jak zagrać?</a>
+                <a href="#rules" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Zasady</a>
+                <a href="#staff" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-zinc-800 text-zinc-200">Ekipa</a>
+            </nav>
+            <div class="pt-2">
+                <a id="mobile-discord-btn" href="https://discord.gg/twoj-link" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#5865F2] text-white font-semibold text-sm shadow-lg shadow-[#5865F2]/25">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Dołącz na Discord</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Wrapper -->
+    <main id="start" class="pt-20">
+
+        <!-- 2. Sekcja Hero -->
+        <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+            <!-- Background Glow & Gradients -->
+            <div class="absolute inset-0 bg-gradient-to-b from-lifesteal-red/10 via-dark-900/50 to-dark-900 pointer-events-none"></div>
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-lifesteal-red/15 blur-[120px] rounded-full pointer-events-none"></div>
+            
+            <div class="relative max-w-5xl mx-auto text-center z-10 space-y-8">
+                <!-- Version Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-lifesteal-red/30 shadow-lg text-xs sm:text-sm font-medium animate-float">
+                    <i data-lucide="shield-alert" class="w-4 h-4 text-lifesteal-red"></i>
+                    <span id="hero-version-badge" class="text-zinc-200">Java Edition 1.21.x – 26.1.2 • Non-Premium / Premium</span>
+                </div>
+
+                <!-- Main Headline -->
+                <div class="space-y-4">
+                    <h1 id="hero-title" class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white uppercase drop-shadow-md">
+                        ALL IN <span class="bg-gradient-to-r from-lifesteal-red via-rose-500 to-amber-500 bg-clip-text text-transparent">SMP</span>
+                    </h1>
+                    <p id="hero-tagline" class="max-w-2xl mx-auto text-base sm:text-xl text-zinc-300 font-normal leading-relaxed">
+                        Bezwzględny LifeSteal, wojny klanów i walka o przetrwanie. Postaw wszystko na jedną kartę.
+                    </p>
+                </div>
+
+                <!-- Call to Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                    <!-- Copy IP Button -->
+                    <button onclick="copyServerIP()" class="w-full sm:w-auto group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-lifesteal-red to-lifesteal-darkRed hover:from-red-600 hover:to-red-800 text-white font-bold text-base shadow-glow-red hover:shadow-glow-red-lg transition-all duration-300 hover:-translate-y-0.5">
+                        <i data-lucide="copy" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
+                        <div class="text-left">
+                            <span class="block text-[10px] text-red-200 uppercase tracking-widest font-semibold">Kliknij, aby skopiować IP</span>
+                            <span id="hero-ip-text" class="text-lg font-black tracking-wide">play.allinsmp.pl</span>
+                        </div>
+                    </button>
+
+                    <!-- Discord Button -->
+                    <a id="hero-discord-btn" href="https://discord.gg/twoj-link" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl glass-panel hover:bg-zinc-800 text-white font-bold text-base transition-all duration-300 hover:-translate-y-0.5 border border-zinc-700/80">
+                        <i data-lucide="message-square" class="w-5 h-5 text-[#5865F2]"></i>
+                        <span>Dołącz na Discord</span>
+                    </a>
+                </div>
+
+                <!-- Server Stats Mini Bar -->
+                <div class="pt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-xl mx-auto">
+                    <div class="glass-panel p-4 rounded-2xl border border-zinc-800/80 text-center">
+                        <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider">Silnik</p>
+                        <p id="stat-engine" class="text-white font-bold text-sm sm:text-base mt-1">Purpur 1.21</p>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border border-zinc-800/80 text-center">
+                        <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider">Tryb gry</p>
+                        <p class="text-lifesteal-red font-bold text-sm sm:text-base mt-1">LifeStealZ</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1 glass-panel p-4 rounded-2xl border border-zinc-800/80 text-center">
+                        <p class="text-zinc-400 text-xs font-medium uppercase tracking-wider">Start edycji</p>
+                        <p id="stat-edition" class="text-white font-bold text-sm sm:text-base mt-1">Już dostępna!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Mechaniki Rozgrywki -->
+        <section id="mechanics" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lifesteal-red/10 text-lifesteal-red text-xs font-bold uppercase tracking-wider border border-lifesteal-red/20">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i> Rozgrywka
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Kluczowe Mechaniki Serwera</h2>
+                    <p class="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">Poznaj systemy, które sprawiają, że ALL IN SMP dostarcza niezapomnianych emocji i rywalizacji na najwyższym poziomie.</p>
+                </div>
+
+                <!-- Mechanics Grid (Rendered from SITE_CONFIG.mechanics) -->
+                <div id="mechanics-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ItemShop (Sklep Serwerowy) & 5. Modal Zakupu -->
+        <section id="shop" class="py-24 px-4 sm:px-6 lg:px-8 relative bg-dark-950/60 border-y border-zinc-800/60">
+            <div class="max-w-7xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider border border-amber-500/20">
+                        <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> ItemShop
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Wspomóż Serwer & Zyskaj Przewagę</h2>
+                    <p class="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">Wszystkie środki ze sklepu przeznaczamy na utrzymanie wysokiej wydajności maszyn i rozwój nowych aktualizacji.</p>
+                </div>
+
+                <!-- Shop Category Switcher -->
+                <div class="flex justify-center">
+                    <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-zinc-800">
+                        <button onclick="switchShopTab('ranks')" id="shop-tab-ranks" class="px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 bg-lifesteal-red text-white shadow-lg shadow-lifesteal-red/25">
+                            Rangi Edycyjne
+                        </button>
+                        <button onclick="switchShopTab('items')" id="shop-tab-items" class="px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 text-zinc-400 hover:text-white">
+                            Serca, Klucze i Usługi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 1: RANKS (Comparison Table & Cards) -->
+                <div id="shop-content-ranks" class="space-y-12">
+                    <!-- Ranks Cards Grid for Mobile & Overview -->
+                    <div id="ranks-cards-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Populated via JS -->
+                    </div>
+
+                    <!-- Detailed Comparison Table -->
+                    <div class="glass-panel rounded-3xl overflow-hidden border border-zinc-800/80 shadow-2xl mt-12">
+                        <div class="p-6 bg-dark-850 border-b border-zinc-800 flex items-center justify-between">
+                            <h3 class="text-lg font-black text-white flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-lifesteal-red"></i>
+                                Szczegółowa Tabela Porównawcza Rang
+                            </h3>
+                            <span class="text-xs text-zinc-400 hidden sm:inline">Przewiń w bok na mobile</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table id="ranks-comparison-table" class="w-full text-left border-collapse text-sm">
+                                <!-- Populated via JS -->
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: SHOP ITEMS (One-off LifeSteal items) -->
+                <div id="shop-content-items" class="hidden space-y-8">
+                    <div id="shop-items-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Payment Methods Info Bar -->
+                <div class="glass-panel rounded-2xl p-6 border border-zinc-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-lifesteal-red/10 border border-lifesteal-red/20 flex items-center justify-center text-lifesteal-red flex-shrink-0">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-white text-base">Natychmiastowa realizacja zamówień</h4>
+                            <p class="text-xs text-zinc-400 mt-0.5">Automatyczna dostawa rangi lub przedmiotów przez RCON w kilka sekund po opłaceniu.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">BLIK</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">Przelewy24</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">PayPal</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">Paysafecard</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-zinc-800 text-xs font-bold text-zinc-300">SMS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Ranking Graczy (Topka) -->
+        <section id="rankings" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-5xl mx-auto space-y-10">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-400 text-xs font-bold uppercase tracking-wider border border-rose-500/20">
+                        <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Hall of Fame
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Najlepsi Gracze i Klany</h2>
+                    <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">Sprawdź, kto dominuje na serwerze i dzierży najwięcej serc w edycji.</p>
+                </div>
+
+                <!-- Ranking Tabs Switcher -->
+                <div class="flex justify-center">
+                    <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-zinc-800 gap-1">
+                        <button onclick="switchRankingTab('hearts')" id="rank-tab-hearts" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-lifesteal-red text-white shadow-md">
+                            Top Serc
+                        </button>
+                        <button onclick="switchRankingTab('kills')" id="rank-tab-kills" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-zinc-400 hover:text-white">
+                            Top Zabójstw
+                        </button>
+                        <button onclick="switchRankingTab('clans')" id="rank-tab-clans" class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-zinc-400 hover:text-white">
+                            Top Klanów
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ranking Table Container -->
+                <div class="glass-panel rounded-3xl overflow-hidden border border-zinc-800 shadow-xl">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-zinc-800 bg-dark-850 text-xs uppercase tracking-wider text-zinc-400">
+                                    <th class="py-4 px-6 font-bold w-20 text-center">Pozycja</th>
+                                    <th class="py-4 px-6 font-bold">Gracz / Klan</th>
+                                    <th id="ranking-value-header" class="py-4 px-6 font-bold text-right">Liczba Serc</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ranking-table-body" class="divide-y divide-zinc-800/60 text-sm font-medium">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Jak zagrać? -->
+        <section id="how-to-play" class="py-24 px-4 sm:px-6 lg:px-8 relative bg-dark-950/60 border-y border-zinc-800/60">
+            <div class="max-w-5xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold uppercase tracking-wider border border-emerald-500/20">
+                        <i data-lucide="compass" class="w-3.5 h-3.5"></i> Poradnik Startowy
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Jak zacząć grę na ALL IN SMP?</h2>
+                    <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">Wykonaj te 5 prostych kroków, aby dołączyć do rozgrywki w kilka chwil.</p>
+                </div>
+
+                <!-- Steps Grid -->
+                <div id="how-to-play-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Regulamin Serwera -->
+        <section id="rules" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-4xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 text-xs font-bold uppercase tracking-wider border border-amber-500/20">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Zasady
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Regulamin Serwera</h2>
+                    <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">Nieznajomość regulaminu nie zwalnia z jego przestrzegania. Dbajmy o uczciwą rywalizację.</p>
+                </div>
+
+                <!-- Rules Accordion -->
+                <div id="rules-container" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Administracja i Kontakt -->
+        <section id="staff" class="py-24 px-4 sm:px-6 lg:px-8 relative bg-dark-950/60 border-t border-zinc-800/60">
+            <div class="max-w-6xl mx-auto space-y-12">
+                <div class="text-center space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-lifesteal-red/10 text-lifesteal-red text-xs font-bold uppercase tracking-wider border border-lifesteal-red/20">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i> Zespół
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Administracja Serwera</h2>
+                    <p class="text-zinc-400 max-w-xl mx-auto text-sm sm:text-base">Masz problem, pytanie lub chcesz odwołać się od bana? Skontaktuj się z nami na Discordzie.</p>
+                </div>
+
+                <!-- Staff Grid -->
+                <div id="staff-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Discord Support Banner -->
+                <div class="glass-panel rounded-3xl p-8 border border-zinc-800 text-center space-y-6 relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-[#5865F2]/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="max-w-2xl mx-auto space-y-3">
+                        <h3 class="text-2xl font-black text-white">Potrzebujesz pomocy lub chcesz zgłosić gracza?</h3>
+                        <p class="text-zinc-400 text-sm">Nasz system ticketów na Discordzie działa 24/7. Odpowiadamy najszybciej jak to możliwe.</p>
+                    </div>
+                    <div>
+                        <a id="staff-discord-btn" href="https://discord.gg/twoj-link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-base shadow-xl shadow-[#5865F2]/30 hover:scale-105 transition-all">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                            <span>Otwórz Ticket na Discordzie</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Stopka -->
+    <footer class="bg-dark-950 border-t border-zinc-800 py-16 px-4 sm:px-6 lg:px-8 text-zinc-400 text-sm">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div class="space-y-4 md:col-span-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-lifesteal-red flex items-center justify-center text-white shadow-glow-red">
+                        <i data-lucide="heart" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <span id="footer-server-name" class="font-black text-lg text-white tracking-wider">ALL IN SMP</span>
+                </div>
+                <p id="footer-tagline" class="text-xs text-zinc-400 max-w-md leading-relaxed">
+                    Bezwzględny LifeSteal, wojny klanów i walka o przetrwanie. Najwyższa jakość rozgrywki Minecraft w Polsce.
+                </p>
+                <p id="footer-operator" class="text-xs text-zinc-500 pt-2">
+                    Operator: ALL IN SMP Sp. z o.o. • NIP: 123-456-78-90
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-bold text-white text-xs uppercase tracking-wider">Szybkie Linki</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#start" class="hover:text-white transition-colors">Strona Główna</a></li>
+                    <li><a href="#mechanics" class="hover:text-white transition-colors">Mechaniki</a></li>
+                    <li><a href="#shop" class="hover:text-white transition-colors">ItemShop</a></li>
+                    <li><a href="#rankings" class="hover:text-white transition-colors">Rankingi</a></li>
+                    <li><a href="#how-to-play" class="hover:text-white transition-colors">Jak zagrać?</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3">
+                <h4 class="font-bold text-white text-xs uppercase tracking-wider">Informacje Prawne</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><button onclick="openLegalModal('shopTerms')" class="hover:text-white transition-colors text-left">Regulamin ItemShopu</button></li>
+                    <li><button onclick="openLegalModal('privacyPolicy')" class="hover:text-white transition-colors text-left">Polityka Prywatności i RODO</button></li>
+                    <li><a href="#rules" class="hover:text-white transition-colors">Regulamin Serwera</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+            <p>&copy; <span id="current-year">2025</span> ALL IN SMP. Wszelkie prawa zastrzeżone.</p>
+            <p class="text-zinc-600">Nie jesteśmy powiązani z Mojang AB ani Microsoft.</p>
+        </div>
+    </footer>
+
+
+    <!-- 5. MODAL ZAKUPU (Checkout Modal) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-panel bg-dark-850 border border-zinc-700/80 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-all duration-300 relative">
+            <button onclick="closeCheckoutModal()" aria-label="Zamknij" class="absolute top-6 right-6 p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="space-y-6">
+                <div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-lifesteal-red/20 text-lifesteal-red border border-lifesteal-red/30">Zamówienie w ItemShopie</span>
+                    <h3 id="modal-product-title" class="text-2xl font-black text-white mt-2">Zakup Rangi VIP</h3>
+                    <p id="modal-product-price" class="text-lifesteal-red font-bold text-lg mt-0.5">19.99 zł</p>
+                </div>
+
+                <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="space-y-4">
+                    <input type="hidden" id="modal-product-id" value="">
+                    
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider">Nick z Minecrafta</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-500">
+                                <i data-lucide="user" class="w-4 h-4"></i>
+                            </span>
+                            <input type="text" id="minecraft-nick" required placeholder="np. KacperOS" class="w-full pl-10 pr-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:border-lifesteal-red text-sm font-medium transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider">Wybierz metodę płatności</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="blik" checked class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-dark-900 border border-zinc-700 peer-checked:border-lifesteal-red peer-checked:bg-lifesteal-red/10 text-center text-xs font-bold text-zinc-300 peer-checked:text-white transition-all">
+                                    BLIK
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="p24" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-dark-900 border border-zinc-700 peer-checked:border-lifesteal-red peer-checked:bg-lifesteal-red/10 text-center text-xs font-bold text-zinc-300 peer-checked:text-white transition-all">
+                                    Przelewy24
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment-method" value="sms" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-dark-900 border border-zinc-700 peer-checked:border-lifesteal-red peer-checked:bg-lifesteal-red/10 text-center text-xs font-bold text-zinc-300 peer-checked:text-white transition-all">
+                                    SMS
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Mandatory Legal Checkbox -->
+                    <div class="pt-2">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="legal-consent" required class="mt-1 w-4 h-4 rounded bg-dark-900 border-zinc-700 text-lifesteal-red focus:ring-lifesteal-red">
+                            <span class="text-xs text-zinc-400 leading-relaxed">
+                                Wyrażam zgodę na natychmiastowe dostarczenie treści cyfrowych i przyjmuję do wiadomości, że z chwilą rozpoczęcia realizacji usługi **tracę prawo odstąpienia od umowy** (zgodnie z ustawą o prawach konsumenta).
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-lifesteal-red to-lifesteal-darkRed hover:from-red-600 hover:to-red-800 text-white font-bold text-sm shadow-glow-red transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>Przejdź do bezpiecznej płatności</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PRAWNY / LEGAL MODAL -->
+    <div id="legal-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-panel bg-dark-850 border border-zinc-700/80 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl transform scale-95 transition-all duration-300 relative max-h-[85vh] flex flex-col">
+            <button onclick="closeLegalModal()" aria-label="Zamknij" class="absolute top-6 right-6 p-2 rounded-full bg-zinc-800 text-zinc-400 hover:text-white hover:bg-zinc-700 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="space-y-4 overflow-y-auto pr-2">
+                <h3 id="legal-modal-title" class="text-2xl font-black text-white">Informacje prawne</h3>
+                <div id="legal-modal-content" class="text-xs sm:text-sm text-zinc-300 space-y-3 leading-relaxed">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+            <div class="pt-6 mt-4 border-t border-zinc-800 text-right">
+                <button onclick="closeLegalModal()" class="px-6 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs transition-colors">
+                    Zamknij
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Load SITE_CONFIG from config.js -->
+    <script src="config.js"></script>
+
+    <!-- Main Frontend Script -->
+    <script>
+        // --- 1. INITIALIZATION & DATA RENDERING ---
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof SITE_CONFIG === 'undefined') {
+                console.error("SITE_CONFIG is missing! Make sure config.js is loaded before this script.");
+                return;
+            }
+
+            // Set dynamic current year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Populate Server Info from config
+            document.getElementById('nav-server-name').textContent = SITE_CONFIG.server.name;
+            document.getElementById('nav-edition').textContent = SITE_CONFIG.server.edition;
+            document.getElementById('hero-version-badge').textContent = SITE_CONFIG.server.version;
+            document.getElementById('hero-title').innerHTML = `ALL IN <span class="bg-gradient-to-r from-lifesteal-red via-rose-500 to-amber-500 bg-clip-text text-transparent">SMP</span>`;
+            document.getElementById('hero-tagline').textContent = SITE_CONFIG.server.heroTagline;
+            document.getElementById('hero-ip-text').textContent = SITE_CONFIG.server.ip;
+            document.getElementById('stat-engine').textContent = `${SITE_CONFIG.server.engine} 1.21`;
+            document.getElementById('stat-edition').textContent = SITE_CONFIG.server.edition;
+
+            // Online players simulation
+            const onlineCount = SITE_CONFIG.server.mockOnline.current;
+            const maxOnline = SITE_CONFIG.server.mockOnline.max;
+            document.getElementById('online-count').textContent = onlineCount;
+            document.getElementById('max-online-count').textContent = maxOnline;
+            document.getElementById('mobile-online-count').textContent = onlineCount;
+            document.getElementById('mobile-max-online').textContent = maxOnline;
+
+            // Discord links
+            document.getElementById('nav-discord-btn').href = SITE_CONFIG.server.discordUrl;
+            document.getElementById('mobile-discord-btn').href = SITE_CONFIG.server.discordUrl;
+            document.getElementById('hero-discord-btn').href = SITE_CONFIG.server.discordUrl;
+            document.getElementById('staff-discord-btn').href = SITE_CONFIG.server.discordUrl;
+
+            // Footer info
+            document.getElementById('footer-server-name').textContent = SITE_CONFIG.server.name;
+            document.getElementById('footer-tagline').textContent = SITE_CONFIG.server.heroTagline;
+            document.getElementById('footer-operator').textContent = `Operator: ${SITE_CONFIG.legal.operator.companyName} • ${SITE_CONFIG.legal.operator.nip}`;
+
+            // Render Sections
+            renderMechanics();
+            renderRanksCards();
+            renderRanksComparisonTable();
+            renderShopItems();
+            renderRanking('hearts');
+            renderHowToPlay();
+            renderRules();
+            renderStaff();
+
+            // Initialize Lucide icons
+            lucide.createIcons();
+
+            // Sticky Header scroll effect
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 30) {
+                    header.classList.add('bg-dark-900/90', 'shadow-lg');
+                } else {
+                    header.classList.remove('bg-dark-900/90', 'shadow-lg');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+
+        // --- 2. RENDER MECHANICS ---
+        function renderMechanics() {
+            const grid = document.getElementById('mechanics-grid');
+            grid.innerHTML = SITE_CONFIG.mechanics.map(m => `
+                <div class="glass-panel glass-panel-hover p-6 sm:p-8 rounded-3xl border border-zinc-800/80 flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-lifesteal-red/10 border border-lifesteal-red/20 flex items-center justify-center text-lifesteal-red">
+                                <i data-lucide="${getMechanicIcon(m.icon)}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">${m.badge}</span>
+                        </div>
+                        <span class="text-xs font-bold text-lifesteal-red uppercase tracking-wider">${m.subtitle}</span>
+                        <h3 class="text-xl font-black text-white mt-1">${m.title}</h3>
+                        <p class="text-zinc-400 text-xs sm:text-sm mt-2 leading-relaxed">${m.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getMechanicIcon(name) {
+            const icons = {
+                'heart-pulse': 'heart-pulse',
+                'shield-crossed': 'shield-alert',
+                'coins': 'coins',
+                'hammer': 'hammer'
+            };
+            return icons[name] || 'sparkles';
+        }
+
+        // --- 3. RENDER RANKS & COMPARISON ---
+        function renderRanksCards() {
+            const grid = document.getElementById('ranks-cards-grid');
+            grid.innerHTML = SITE_CONFIG.ranks.map(rank => `
+                <div class="glass-panel rounded-3xl p-6 sm:p-8 border ${rank.popular ? 'border-lifesteal-red shadow-glow-red' : 'border-zinc-800'} flex flex-col justify-between relative overflow-hidden">
+                    ${rank.popular ? '<div class="absolute top-0 right-0 bg-lifesteal-red text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-2xl">Najpopularniejsza</div>' : ''}
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">${rank.duration}</span>
+                            <h3 class="text-3xl font-black text-white mt-3 flex items-center gap-2">
+                                ${rank.name} <span class="text-xs font-mono text-lifesteal-red">${rank.prefix}</span>
+                            </h3>
+                            <p class="text-2xl font-black text-lifesteal-red mt-1">${rank.price}</p>
+                        </div>
+
+                        <div class="space-y-2.5 pt-2 border-t border-zinc-800 text-xs text-zinc-300 font-medium">
+                            <div class="flex items-center justify-between py-1 border-b border-zinc-800/40">
+                                <span class="text-zinc-400">Zestawy:</span>
+                                <strong class="text-white text-right">${rank.features.kits}</strong>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-b border-zinc-800/40">
+                                <span class="text-zinc-400">Dostępne domy:</span>
+                                <strong class="text-white">${rank.features.homes}</strong>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-b border-zinc-800/40">
+                                <span class="text-zinc-400">Enderchest:</span>
+                                <strong class="text-white">${rank.features.enderchest}</strong>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-b border-zinc-800/40">
+                                <span class="text-zinc-400">Startowe serca:</span>
+                                <strong class="text-lifesteal-red">${rank.features.startingHearts}</strong>
+                            </div>
+                            <div class="flex items-center justify-between py-1">
+                                <span class="text-zinc-400">Komendy:</span>
+                                <strong class="text-white text-right max-w-[160px] truncate" title="${rank.features.commands}">${rank.features.commands}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button onclick="openCheckoutModal('${rank.id}', '${rank.name} (${rank.prefix})', '${rank.price}')" class="w-full py-3.5 rounded-xl ${rank.popular ? 'bg-gradient-to-r from-lifesteal-red to-lifesteal-darkRed text-white shadow-glow-red hover:scale-[1.02]' : 'bg-zinc-800 hover:bg-zinc-700 text-white'} font-bold text-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Kup teraz</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderRanksComparisonTable() {
+            const table = document.getElementById('ranks-comparison-table');
+            const ranks = SITE_CONFIG.ranks;
+
+            table.innerHTML = `
+                <thead>
+                    <tr class="border-b border-zinc-800 bg-dark-900 text-xs text-zinc-400 uppercase tracking-wider">
+                        <th class="py-4 px-6">Funkcja / Cecha</th>
+                        ${ranks.map(r => `<th class="py-4 px-6 text-center text-white font-bold">${r.name} <span class="block text-[10px] text-lifesteal-red font-mono">${r.prefix}</span></th>`).join('')}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800/60">
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Czas trwania</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-zinc-300">${r.features.time}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Prefix na czacie</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center font-mono font-bold text-lifesteal-red">${r.features.prefix}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Kity / Zestawy</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-zinc-300 text-xs">${r.features.kits}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Liczba domów (/sethome)</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-zinc-300">${r.features.homes}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Przenośny Enderchest</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-zinc-300">${r.features.enderchest}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Dodatkowe komendy</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-zinc-300 text-xs">${r.features.commands}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Rezerwacja slota</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-emerald-400 font-bold">${r.features.slotReservation}</td>`).join('')}
+                    </tr>
+                    <tr>
+                        <td class="py-3.5 px-6 font-semibold text-zinc-300">Startowe serca na start</td>
+                        ${ranks.map(r => `<td class="py-3.5 px-6 text-center text-lifesteal-red font-bold">${r.features.startingHearts}</td>`).join('')}
+                    </tr>
+                    <tr class="bg-dark-900/50">
+                        <td class="py-4 px-6 font-black text-white">Cena</td>
+                        ${ranks.map(r => `<td class="py-4 px-6 text-center"><button onclick="openCheckoutModal('${r.id}', '${r.name}', '${r.price}')" class="px-4 py-2 rounded-xl bg-lifesteal-red hover:bg-red-600 text-white font-bold text-xs shadow-md transition-colors">Kup (${r.price})</button></td>`).join('')}
+                    </tr>
+                </tbody>
+            `;
+        }
+
+        // --- 4. RENDER SHOP ITEMS ---
+        function renderShopItems() {
+            const grid = document.getElementById('shop-items-grid');
+            grid.innerHTML = SITE_CONFIG.shopItems.map(item => `
+                <div class="glass-panel glass-panel-hover p-6 rounded-3xl border border-zinc-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">${item.category}</span>
+                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-lifesteal-red/20 text-lifesteal-red border border-lifesteal-red/30">${item.badge}</span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-black text-white">${item.name}</h4>
+                            <p class="text-lifesteal-red font-bold text-base mt-1">${item.price}</p>
+                        </div>
+                        <p class="text-zinc-400 text-xs leading-relaxed">${item.description}</p>
+                    </div>
+
+                    <div>
+                        <button onclick="openCheckoutModal('${item.id}', '${item.name}', '${item.price}')" class="w-full py-3 rounded-xl bg-zinc-800 hover:bg-lifesteal-red text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            <span>Kup teraz</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchShopTab(tab) {
+            const ranksTab = document.getElementById('shop-tab-ranks');
+            const itemsTab = document.getElementById('shop-tab-items');
+            const ranksContent = document.getElementById('shop-content-ranks');
+            const itemsContent = document.getElementById('shop-content-items');
+
+            if (tab === 'ranks') {
+                ranksTab.className = "px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 bg-lifesteal-red text-white shadow-lg shadow-lifesteal-red/25";
+                itemsTab.className = "px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 text-zinc-400 hover:text-white";
+                ranksContent.classList.remove('hidden');
+                itemsContent.classList.add('hidden');
+            } else {
+                itemsTab.className = "px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 bg-lifesteal-red text-white shadow-lg shadow-lifesteal-red/25";
+                ranksTab.className = "px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 text-zinc-400 hover:text-white";
+                itemsContent.classList.remove('hidden');
+                ranksContent.classList.add('hidden');
+            }
+        }
+
+        // --- 5. RENDER RANKINGS ---
+        function renderRanking(type) {
+            const tbody = document.getElementById('ranking-table-body');
+            const header = document.getElementById('ranking-value-header');
+            const data = SITE_CONFIG.rankings[type];
+
+            if (type === 'hearts') header.textContent = 'Liczba Serc';
+            else if (type === 'kills') header.textContent = 'Zabójstwa (K/D)';
+            else if (type === 'clans') header.textContent = 'Punkty Klanu';
+
+            tbody.innerHTML = data.map(row => `
+                <tr class="hover:bg-zinc-800/40 transition-colors">
+                    <td class="py-4 px-6 text-center font-black ${row.rank === 1 ? 'text-amber-400 text-lg' : row.rank === 2 ? 'text-zinc-300 text-base' : row.rank === 3 ? 'text-amber-600' : 'text-zinc-500'}">
+                        #${row.rank}
+                    </td>
+                    <td class="py-4 px-6 flex items-center gap-3 font-bold text-white">
+                        <img src="https://mc-heads.net/avatar/${row.name}/32" alt="${row.name}" class="w-8 h-8 rounded-lg bg-zinc-800 border border-zinc-700" onerror="this.src='https://mc-heads.net/avatar/Steve/32'">
+                        <span>${row.name}</span>
+                    </td>
+                    <td class="py-4 px-6 text-right font-bold text-lifesteal-red">
+                        ${row.value}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function switchRankingTab(type) {
+            const btnHearts = document.getElementById('rank-tab-hearts');
+            const btnKills = document.getElementById('rank-tab-kills');
+            const btnClans = document.getElementById('rank-tab-clans');
+
+            [btnHearts, btnKills, btnClans].forEach(b => {
+                b.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all text-zinc-400 hover:text-white";
+            });
+
+            if (type === 'hearts') btnHearts.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-lifesteal-red text-white shadow-md";
+            if (type === 'kills') btnKills.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-lifesteal-red text-white shadow-md";
+            if (type === 'clans') btnClans.className = "px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all bg-lifesteal-red text-white shadow-md";
+
+            renderRanking(type);
+        }
+
+        // --- 6. RENDER HOW TO PLAY ---
+        function renderHowToPlay() {
+            const grid = document.getElementById('how-to-play-grid');
+            grid.innerHTML = SITE_CONFIG.howToPlay.map(step => `
+                <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-zinc-800 flex flex-col justify-between space-y-4">
+                    <div class="space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-lifesteal-red/10 border border-lifesteal-red/30 flex items-center justify-center text-lifesteal-red font-black text-sm">
+                            0${step.step}
+                        </div>
+                        <h3 class="text-lg font-black text-white">${step.title}</h3>
+                        <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">${step.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 7. RENDER RULES ---
+        function renderRules() {
+            const container = document.getElementById('rules-container');
+            container.innerHTML = SITE_CONFIG.rules.map(rule => `
+                <div class="glass-panel rounded-2xl border border-zinc-800 overflow-hidden">
+                    <div class="p-6 flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-xl bg-lifesteal-red/10 border border-lifesteal-red/20 flex items-center justify-center text-lifesteal-red font-black text-xs flex-shrink-0 mt-0.5">
+                            ${rule.id}
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-white text-base">${rule.title}</h4>
+                            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">${rule.description}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- 8. RENDER STAFF ---
+        function renderStaff() {
+            const grid = document.getElementById('staff-grid');
+            grid.innerHTML = SITE_CONFIG.staff.map(member => `
+                <div class="glass-panel rounded-3xl p-6 border border-zinc-800 text-center space-y-4 flex flex-col items-center justify-between">
+                    <div class="space-y-3 w-full flex flex-col items-center">
+                        <div class="relative w-24 h-36 flex items-center justify-center">
+                            <img src="https://mc-heads.net/body/${member.nick}/100" alt="${member.nick}" class="h-36 drop-shadow-2xl hover:scale-105 transition-transform" onerror="this.src='https://mc-heads.net/body/Steve/100'">
+                        </div>
+                        <div class="space-y-1 pt-2">
+                            <h4 class="text-lg font-bold text-white">${member.nick}</h4>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full border inline-block" style="color: ${member.roleColor}; border-color: ${member.roleColor}40; background-color: ${member.roleColor}15;">
+                                ${member.role}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="w-full pt-4 border-t border-zinc-800/60">
+                        <a href="${SITE_CONFIG.server.discordUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-400 hover:text-white font-medium flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="message-square" class="w-3.5 h-3.5 text-[#5865F2]"></i>
+                            <span>Napisz na Discord</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 9. MODALS & CHECKOUT LOGIC ---
+        function openCheckoutModal(productId, productName, productPrice) {
+            document.getElementById('modal-product-id').value = productId;
+            document.getElementById('modal-product-title').textContent = `Zakup: ${productName}`;
+            document.getElementById('modal-product-price').textContent = productPrice;
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.transform').classList.remove('scale-95');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.transform').classList.add('scale-95');
+        }
+
+        function handleCheckoutSubmit(e) {
+            e.preventDefault();
+            const nick = document.getElementById('minecraft-nick').value;
+            const productId = document.getElementById('modal-product-id').value;
+            const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+            closeCheckoutModal();
+            showToast("Przekierowanie do bramki płatności", `Twój nick: ${nick} | Metoda: ${paymentMethod.toUpperCase()}. Symulacja transakcji zakończona pomyślnie!`);
+        }
+
+        // --- 10. LEGAL MODAL LOGIC ---
+        function openLegalModal(type) {
+            const titleEl = document.getElementById('legal-modal-title');
+            const contentEl = document.getElementById('legal-modal-content');
+            const modal = document.getElementById('legal-modal');
+
+            if (type === 'shopTerms') {
+                titleEl.textContent = "Regulamin ItemShopu";
+                contentEl.innerHTML = `
+                    <p><strong>1. Postanowienia ogólne:</strong> Sklep serwera ${SITE_CONFIG.server.name} umożliwia wsparcie rozwoju serwera poprzez dobrowolne wpłaty w zamian za cyfrowe dodatki (rangi, usługi LifeStealZ, klucze).</p>
+                    <p><strong>2. Realizacja usług:</strong> Dostarczenie usługi następuje automatycznie przez RCON zazwyczaj w ciągu kilku sekund po zaksięgowaniu wpłaty przez operatora płatności.</p>
+                    <p><strong>3. Prawo odstąpienia od umowy:</strong> Zgodnie z art. 38 pkt 13 Ustawy o prawach konsumenta, w odniesieniu do umów o dostarczanie treści cyfrowych, które nie są zapisane na nośniku materialnym, prawo odstąpienia od umowy zawartej na odległość jest wyłączone po rozpoczęciu spełnienia świadczenia za wyraźną zgodą konsumenta.</p>
+                    <p><strong>4. Reklamacje:</strong> Wszelkie problemy z dostarczeniem zakupów należy zgłaszać poprzez ticket na naszym serwerze Discord lub na adres e-mail: ${SITE_CONFIG.legal.operator.email} w terminie 14 dni od wystąpienia problemu.</p>
+                `;
+            } else if (type === 'privacyPolicy') {
+                titleEl.textContent = "Polityka Prywatności i RODO";
+                contentEl.innerHTML = `
+                    <p><strong>1. Administrator Danych:</strong> Administratorem danych osobowych graczy jest ${SITE_CONFIG.legal.operator.companyName}, adres: ${SITE_CONFIG.legal.operator.address}, NIP: ${SITE_CONFIG.legal.operator.nip}.</p>
+                    <p><strong>2. Cel przetwarzania:</strong> Dane podawane podczas zakupu w ItemShopie (nick Minecraft, adres e-mail, adres IP) są przetwarzane wyłącznie w celu realizacji zamówienia, obsługi płatności oraz zapewnienia bezpieczeństwa i zapobiegania nadużyciom na serwerze.</p>
+                    <p><strong>3. Prawa użytkownika:</strong> Każdy gracz ma prawo dostępu do swoich danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania zgodnie z RODO.</p>
+                `;
+            }
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.transform').classList.remove('scale-95');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.transform').classList.add('scale-95');
+        }
+
+        // --- 11. COPY IP & TOAST ---
+        function copyServerIP() {
+            const ip = SITE_CONFIG.server.ip;
+            navigator.clipboard.writeText(ip).then(() => {
+                showToast("Skopiowano adres IP!", `Adres ${ip} został skopiowany do schowka.`);
+            }).catch(err => {
+                console.error("Nie udało się skopiować IP: ", err);
+            });
+        }
+
+        function showToast(title, message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
